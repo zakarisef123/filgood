@@ -152,14 +152,16 @@ export const duos = [
 ];
 
 /* Accueil : choix de tissus du haut de page.
+   sac   = photo détourée (fond transparent), dans « photos/detoures ».
+   mot   = le mot géant derrière le sac, dans le défilé de l'accueil.
    sol   = couleur du panneau, prise dans la palette du site.
    bande = [photo, x %, y %, largeur %, hauteur %] : le morceau de tissu qui remplit le mot « couleur ». */
 export const vitrine = [
-  { article: 'sac-banane/grandes-fleurs', sol: '#F6C7D5', bande: ['sacbananefleurs.jpg', 20, 46, 63, 15.5] },
-  { article: 'sac-banane/velours-vert-sapin', sol: '#DFE5D0', bande: ['sacbananevert1.jpg', 30, 60, 56, 18] },
-  { article: 'sac-banane/velours-violet', sol: '#FCE6EC', bande: ['sacbananeviolet.jpg', 22, 50, 50, 14] },
-  { article: 'sac-banane/velours-bleu', sol: '#F0E5D5', bande: ['sacbananebleu.jpg', 22, 50, 52, 14] },
-  { article: 'sac-banane/leopard', sol: '#F2CDBC', bande: ['sacbananeleopard.jpg', 18, 70.5, 58, 9.5] },
+  { article: 'sac-banane/grandes-fleurs', sac: 'detoures/sacbananefleurs.webp', mot: 'Fleurs', sol: '#F6C7D5', bande: ['sacbananefleurs.jpg', 20, 46, 63, 15.5] },
+  { article: 'sac-banane/velours-vert-sapin', sac: 'detoures/sacbananevert.webp', mot: 'Sapin', sol: '#DFE5D0', bande: ['sacbananevert1.jpg', 30, 60, 56, 18] },
+  { article: 'sac-banane/velours-violet', sac: 'detoures/sacbananeviolet.webp', mot: 'Violet', sol: '#FCE6EC', bande: ['sacbananeviolet.jpg', 22, 50, 50, 14] },
+  { article: 'sac-banane/velours-bleu', sac: 'detoures/sacbananebleu.webp', mot: 'Bleu', sol: '#F0E5D5', bande: ['sacbananebleu.jpg', 22, 50, 52, 14] },
+  { article: 'sac-banane/leopard', sac: 'detoures/sacbananeleopard.webp', mot: 'Léopard', sol: '#F2CDBC', bande: ['sacbananeleopard.jpg', 18, 70.5, 58, 9.5] },
 ];
 
 /* Accueil : « Nos créations du moment ». La première est affichée en grand. */

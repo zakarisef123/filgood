@@ -40,6 +40,8 @@ npm test
 
 - `data/` : catalogue et réglages
 - `photos/` : originaux ; les versions web sont fabriquées à la construction
+- `photos/detoures/` : sacs banane sur fond transparent, pour la première page (`vitrine` dans `data/catalogue.mjs`)
+- `data/villes.json` : villes par code postal (source geo.api.gouv.fr), pour remplir la ville à la commande
 - `src/` : pages, styles, script
 - `netlify/` : création du paiement, suivi, e-mails. Les prix sont toujours recalculés côté serveur
 - `archives/` : ancien site et captures, non publiés

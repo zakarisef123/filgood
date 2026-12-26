@@ -28,24 +28,22 @@ export function accueil(cat) {
   const tissus = patchwork(cat);
   const nb = (c) => cat.variantes.filter((x) => x.produit.categorie === c.id && x.vignette).length;
   const routine = ['lingettes-lavables/fleurs-bleu-rose', 'gant-demaquillant/rose-bleu', 'panier-rangement/velours-rose-fleurs', 'filet-lavage/zip-rose'].map(v);
-  return `<section class="hero cadre" style="--sol:${premier.sol};--bande:url(${premier.bande})" data-hero>
+  return `<section class="hero cadre"><div class="scene" style="--sol:${premier.sol};--bande:url(${premier.bande})" data-hero>
   <div class="hero-texte">
     <p class="hero-origine">${drapeaux} Artisanat français, fait main en Vendée</p>
     <h1>Des accessoires qui mettent de&nbsp;la <span class="mot" data-mot="couleur" data-hero-mot>couleur</span></h1>
     <div class="hero-suite">
-      <p>Cousus main, un par un, dans mon atelier vendéen. Joyeux, colorés et utiles tous les jours.</p>
-      <div class="hero-actions"><a class="btn" href="/boutique/">Visiter la boutique ${ico.fleche}</a><a class="lien-fort" href="/boutique/sacs-banane/">Voir les sacs banane</a></div>
+      <p>Les sacs banane sont arrivés. Cousus main, un par un, dans mon atelier vendéen.</p>
+      <div class="hero-actions"><a class="btn" href="/boutique/sacs-banane/">Voir les sacs banane ${ico.fleche}</a><a class="lien-fort" href="/boutique/">Toute la boutique</a></div>
     </div>
   </div>
-  <div class="hero-vitrine">
-    <div class="hero-photos">${choix.map((x, i) => `<a href="${x.v.url}" class="hero-photo${i ? '' : ' active'}"${i ? ' inert' : ''} data-vue="${i}"${i ? '' : ' style="z-index:1"'} tabindex="-1" aria-hidden="true">${photo(x.v.images[0], { sizes: '(min-width:960px) 58vw, 100vw', cadrage: x.v.cadrage, prioritaire: i === 0 })}</a>`).join('')}</div>
-    <div class="hero-carte">
-      <div class="hero-choix" role="group" aria-label="Choisir un tissu">${choix.map((x, i) => `<button type="button" class="tissu" style="${pastille(x.v)}" aria-pressed="${i === 0}" aria-label="${e(x.v.nom)}" data-tissu="${i}" data-sol="${x.sol}" data-bande="${x.bande}" data-cle="${x.v.cle}" data-url="${x.v.url}"></button>`).join('')}</div>
-      <div class="hero-produit"><p aria-live="polite"><a href="${premier.v.url}" data-hero-lien><strong data-hero-nom>${e(premier.v.nom)}</strong></a><span>${e(premier.v.produit.nom)}, ${prix(premier.v.prix)}</span></p>
-        <button class="btn grand" type="button" data-ajouter="${premier.v.cle}" data-hero-ajout>Ajouter</button></div>
-    </div>
+  <div class="hero-sacs" data-sacs>${choix.map((x, i) => `<a href="${x.v.url}" class="sac${i ? '' : ' active'}"${i ? ' inert' : ''} data-vue="${i}" tabindex="-1" aria-hidden="true">${photo(cat.images.get(x.sac), { sizes: '(min-width:960px) 56vw, 100vw', prioritaire: i === 0 })}</a>`).join('')}</div>
+  <div class="hero-barre">
+    <div class="defile" role="group" aria-label="Choisir un sac banane">${choix.map((x, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="${e(x.v.nom)}" data-tissu="${i}" data-sol="${x.sol}" data-bande="${x.bande}" data-cle="${x.v.cle}" data-url="${x.v.url}"><img src="${cat.images.get(x.sac).petite}" alt="" width="360" height="200"></button>`).join('')}</div>
+    <div class="hero-produit"><p aria-live="polite"><a href="${premier.v.url}" data-hero-lien><strong data-hero-nom>${e(premier.v.nom)}</strong></a><span>Sac banane, ${prix(premier.v.prix)}</span></p>
+      <button class="btn grand" type="button" data-ajouter="${premier.v.cle}" data-hero-ajout>Ajouter au panier</button></div>
   </div>
-</section>
+</div></section>
 ${atouts}
 <section class="bloc cadre">
   <div class="tete"><h2>Trouvez votre bonheur</h2><a class="lien-fort" href="/boutique/">Toute la boutique</a></div>
@@ -62,6 +60,17 @@ ${atouts}
 <section class="bloc cadre">
   <div class="tete"><h2>Nos créations du moment</h2><a class="lien-fort" href="/boutique/">Tout voir</a></div>
   <div class="moment">${selection.map((k, i) => carte(v(k), i === 0 ? { classe: 'geante', sizes: '(min-width:900px) 50vw, 100vw' } : { sizes: '(min-width:900px) 24vw, 48vw' })).join('')}</div>
+</section>
+<section class="podium" data-podium aria-labelledby="podium-titre">
+  <div class="podium-scene">
+    <h2 id="podium-titre">Un sac banane par humeur</h2>
+    <ul class="podium-piste">${choix.map((x, i) => `<li style="--i:${i};--sol:${x.sol};--bande:url(${x.bande})">
+      <span class="podium-mot" aria-hidden="true">${e(x.mot)}</span>
+      <a class="podium-sac" href="${x.v.url}" tabindex="-1" aria-hidden="true">${photo(cat.images.get(x.sac), { sizes: '(min-width:960px) 58vw, 92vw' })}</a>
+      <div class="podium-texte"><div><h3><a href="${x.v.url}">${e(x.v.nom)}</a></h3><p>${e(x.v.detail ?? '')}</p></div>
+        <button class="btn" type="button" data-ajouter="${x.v.cle}" aria-label="Ajouter au panier : sac banane ${e(x.v.nom)}, ${prix(x.v.prix)}">Ajouter, ${prix(x.v.prix)}</button></div></li>`).join('')}</ul>
+    <div class="podium-fil" aria-hidden="true"><i></i></div>
+  </div>
 </section>
 <section class="bloc duos">
   <div class="cadre">
@@ -135,7 +144,8 @@ export function fiche(cat, v) {
       ${p.coloris.length > 1 ? `<div class="choix"><p>${p.memePhoto ? 'Couleur' : 'Tissu'} : <strong>${e(v.nom)}</strong></p><div class="choix-tissus">${v.freres.map((f) => `<a class="tissu${f.epuise ? ' epuise' : ''}" href="${f.url}" style="${pastille(f)}" aria-label="${e(f.nom)}${f.epuise ? ', épuisé' : ''}" title="${e(f.nom)}"${f === v ? ' aria-current="true"' : ''} data-coloris></a>`).join('')}</div></div>` : ''}
       ${v.formats ? `<fieldset class="formats"><legend>Format</legend>${v.formats.map((f, i) => `<label><input type="radio" name="format" value="${v.cle}/${f.id}" data-prix="${prix(f.prix)}"${i ? '' : ' checked'}><span><strong>${e(f.nom)}</strong><small>${prix(f.prix)}</small></span></label>`).join('')}</fieldset>` : ''}
       ${v.achetable ? `<div class="achat"><div class="quantite" data-quantite><button type="button" data-moins aria-label="Diminuer la quantité">−</button><input type="number" value="1" min="1" max="20" inputmode="numeric" aria-label="Quantité"><button type="button" data-plus aria-label="Augmenter la quantité">+</button></div>
-        <button class="btn grand" type="button" data-ajouter="${v.formats ? `${v.cle}/${v.formats[0].id}` : v.cle}" data-avec-quantite>Ajouter au panier <span class="btn-prix" data-prix-fiche>${v.formats ? prix(v.formats[0].prix) : prix(v.prix)}</span></button></div>`
+        <button class="btn grand" type="button" data-ajouter="${v.formats ? `${v.cle}/${v.formats[0].id}` : v.cle}" data-avec-quantite>Ajouter au panier <span class="btn-prix" data-prix-fiche>${v.formats ? prix(v.formats[0].prix) : prix(v.prix)}</span></button></div>
+        <button class="btn clair" type="button" data-acheter>Acheter maintenant</button>`
         : v.epuise ? `<div class="attente"><p>Ce tissu est épuisé. Dites-moi s’il vous plaît : je vous réponds si j’en retrouve.</p><a class="btn grand" href="/contact/?produit=${encodeURIComponent(`${p.nom} ${v.nom}`)}">M’écrire</a></div>`
         : `<div class="attente"><p>Cette nouveauté arrive en boutique, son prix sera bientôt affiché.</p><a class="btn grand" href="/contact/?produit=${encodeURIComponent(`${p.nom} ${v.nom}`)}">Demander le prix</a></div>`}
       <button class="lien-coeur" type="button" data-favori="${v.cle}" aria-pressed="false">${ico.coeur}<span data-favori-texte>Ajouter aux favoris</span></button>
@@ -157,23 +167,29 @@ export const commande = () => `<section class="cadre commande">
   <p class="alerte" data-annule hidden>Le paiement a été interrompu. Rien n’a été débité et votre panier est intact.</p>
   <div class="commande-grille" data-commande hidden>
     <form data-form-commande>
+      <div class="connu" data-connu hidden><div><strong>Livrer à</strong><p data-connu-texte></p></div><button class="lien-fort" type="button" data-modifier>Modifier</button></div>
+      <div data-champs>
       <fieldset><legend>Vos coordonnées</legend>
         ${champ('email', 'E-mail', 'type="email" autocomplete="email" maxlength="120"', 'Indiquez une adresse e-mail valable, comme prenom@exemple.fr.')}
-        ${champ('telephone', 'Téléphone', 'type="tel" autocomplete="tel" maxlength="25"', '', true)}
       </fieldset>
       <fieldset><legend>Livraison en ${L.zone}</legend>
         <div class="deux">${champ('prenom', 'Prénom', 'autocomplete="given-name" maxlength="60"', 'Indiquez votre prénom.')}${champ('nom', 'Nom', 'autocomplete="family-name" maxlength="60"', 'Indiquez votre nom.')}</div>
         ${champ('adresse', 'Adresse', 'autocomplete="address-line1" maxlength="100" minlength="3"', 'Indiquez votre adresse, avec le numéro et la rue.')}
-        ${champ('complement', 'Complément d’adresse', 'autocomplete="address-line2" maxlength="100"', '', true)}
         <div class="deux court">${champ('cp', 'Code postal', 'autocomplete="postal-code" inputmode="numeric" pattern="\\s*[0-9]{2}\\s?[0-9]{3}\\s*" maxlength="7"', 'Indiquez un code postal à 5 chiffres.')}${champ('ville', 'Ville', 'autocomplete="address-level2" maxlength="80"', 'Indiquez votre ville.')}</div>
+        <div class="villes" role="group" aria-label="Villes de ce code postal" data-villes hidden></div>
       </fieldset>
-      <fieldset><legend>Un mot pour l’atelier</legend><div class="champ"><label for="c-message">Message <span>(facultatif)</span></label><textarea id="c-message" name="message" rows="3" maxlength="250"></textarea></div></fieldset>
+      <details class="options" data-options><summary>Complément d’adresse, téléphone, mot pour l’atelier</summary><div>
+        ${champ('complement', 'Complément d’adresse', 'autocomplete="address-line2" maxlength="100"', '', true)}
+        ${champ('telephone', 'Téléphone', 'type="tel" autocomplete="tel" maxlength="25"', '', true)}
+        <div class="champ"><label for="c-message">Un mot pour l’atelier <span>(facultatif)</span></label><textarea id="c-message" name="message" rows="3" maxlength="250"></textarea></div>
+      </div></details>
+      </div>
       <div class="champ case" data-champ="cgv"><label><input type="checkbox" name="cgv" required data-erreur="e-cgv"> <span>J’accepte les <a href="/cgv/" target="_blank">conditions de vente</a>.</span></label><p class="erreur" id="e-cgv">Acceptez les conditions de vente pour continuer.</p></div>
       <div class="alerte" role="alert" data-erreur-commande hidden></div>
       <button class="btn grand" type="submit" data-payer>Commander et payer</button>
       <p class="petit">Vous choisissez votre moyen de paiement sur la page sécurisée de Mollie. Fil Good ne voit jamais votre numéro de carte.</p>
     </form>
-    <aside class="recap" aria-label="Récapitulatif"><h2>Votre panier</h2><div data-recap></div></aside>
+    <aside class="recap" aria-label="Récapitulatif"><details open data-recap-pli><summary><span>Votre panier</span><b data-recap-total></b></summary><div data-recap></div></details></aside>
   </div>
   <div class="vide" data-commande-vide hidden><h2>Votre panier est vide</h2><p>Choisissez une création et revenez ici pour la commander.</p><a class="btn" href="/boutique/">Visiter la boutique</a></div>
   <noscript><p class="alerte">Activez JavaScript pour commander, ou écrivez-moi à ${boutique.email}.</p></noscript>
@@ -240,7 +256,7 @@ export const confidentialite = () => texte('Confidentialité', `<p class="chapea
 <h2>Pourquoi</h2><p>Préparer et livrer votre commande (exécution du contrat), tenir la comptabilité (obligation légale), vous répondre et vous envoyer les nouveautés si vous l’avez demandé (consentement).</p>
 <h2>Qui y a accès</h2><p>Fil Good, le transporteur, et les prestataires techniques : Mollie pour le paiement, Netlify pour l’hébergement et les formulaires, Resend pour l’envoi des e-mails. Netlify et Resend sont établis aux États-Unis. Vos données ne sont jamais vendues.</p>
 <h2>Combien de temps</h2><p>Les pièces comptables sont conservées 10 ans. Votre e-mail est retiré de la lettre d’information dès que vous le demandez. Les messages sont supprimés au plus tard 3 ans après le dernier échange.</p>
-<h2>Sur votre appareil</h2><p>Votre panier et vos favoris sont enregistrés dans votre navigateur. Ils ne me sont pas transmis tant que vous ne commandez pas.</p>
+<h2>Sur votre appareil</h2><p>Votre panier, vos favoris et l’adresse saisie lors d’une commande sont enregistrés dans votre navigateur, pour vous éviter de tout ressaisir. Ils ne me sont pas transmis tant que vous ne commandez pas. Pour les effacer, supprimez les données du site dans votre navigateur.</p>
 <h2>Vos droits</h2><p>Vous pouvez consulter, corriger ou faire supprimer vos données, ou vous opposer à leur usage, en écrivant à ${boutique.email}. Vous pouvez aussi saisir la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.</p>`);
 
 export const introuvable = () => `<section class="cadre etroit merci"><h1>Cette page a filé</h1><p>Elle n’existe pas, ou plus. La création que vous cherchez est peut-être en boutique.</p><a class="btn" href="/boutique/">Visiter la boutique</a></section>`;

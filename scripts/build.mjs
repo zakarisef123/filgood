@@ -106,6 +106,7 @@ function article(cle) {
   return { ...v, cle, prix: format?.prix ?? v.prix, libelle: format ? `${v.produit.nom} (${format.nom.toLowerCase()})` : v.produit.nom };
 }
 const bandes = await Promise.all(vitrine.map((x) => bande(x.bande)));
+for (const x of vitrine) await image(x.sac);
 const cat = { variantes, images, parCle, article, bandes };
 
 /* ---------- Fichiers communs ---------- */
@@ -177,6 +178,9 @@ await ecrire('/confidentialite/', { titre: 'Confidentialité | Fil Good', descri
 await ecrire('/404.html', { titre: 'Page introuvable | Fil Good', description: 'Page introuvable.', contenu: P.introuvable(), noindex: true });
 
 await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${plan.map((u) => `<url><loc>${boutique.url}${u}</loc></url>`).join('')}</urlset>\n`);
+/* Villes par département : la commande remplit la ville d'après le code postal, sans service extérieur. */
+await mkdir(path.join(dist, 'villes'));
+for (const [d, v] of Object.entries(JSON.parse(await readFile(path.join(racine, 'data', 'villes.json'), 'utf8')))) await writeFile(path.join(dist, 'villes', `${d}.json`), JSON.stringify(v));
 await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${boutique.url}/sitemap.xml\n`);
 await writeFile(path.join(dist, '_redirects'), produits.map((p) => `/produit/${p.id}/ /produit/${p.id}/${p.coloris[0].id}/ 302`).join('\n') + '\n');
 

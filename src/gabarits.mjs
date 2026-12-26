@@ -42,7 +42,7 @@ export function carte(v, { sizes = '(min-width:1100px) 300px, (min-width:760px) 
     <a href="${v.url}" tabindex="-1" aria-hidden="true">${photo(v.images[0], { sizes, cadrage: v.cadrage, prioritaire })}${v.images[1] ? photo(v.images[1], { sizes, classe: 'dos' }) : ''}</a>
     ${etiquette ? `<span class="etiquette">${etiquette}</span>` : ''}
     <button class="coeur" type="button" data-favori="${v.cle}" aria-pressed="false" aria-label="Ajouter ${e(v.produit.nom)} ${e(v.nom)} aux favoris">${ico.coeur}</button>
-    ${v.formats ? `<a class="ajout" href="${v.url}" aria-label="Choisir le format : ${e(v.produit.nom)} ${e(v.nom)}">${ico.plus}</a>` : v.achetable && !groupe ? `<button class="ajout" type="button" data-ajouter="${v.cle}" aria-label="Ajouter ${e(v.produit.nom)} ${e(v.nom)} au panier">${ico.plus}</button>` : ''}
+    ${v.formats ? `<a class="ajout" href="${v.url}" data-choisir="${v.cle}" aria-label="Choisir le format : ${e(v.produit.nom)} ${e(v.nom)}">${ico.plus}</a>` : v.achetable && !groupe ? `<button class="ajout" type="button" data-ajouter="${v.cle}" aria-label="Ajouter ${e(v.produit.nom)} ${e(v.nom)} au panier">${ico.plus}</button>` : ''}
   </div>
   <div class="carte-texte"><h3><a href="${v.url}">${e(nom)}</a></h3><p>${e(sous)}</p><span class="carte-prix">${prixAffiche(v)}</span></div>
 </article>`;
@@ -106,6 +106,7 @@ ${sansPied ? '' : pied()}
   <div class="tiroir-tete"><h2 id="panier-titre">Mon panier</h2><button class="rond" type="button" data-fermer aria-label="Fermer le panier" autofocus>${ico.croix}</button></div>
   <div class="panier-corps" data-panier></div>
 </dialog>
+<dialog id="choix" class="feuille" aria-labelledby="choix-titre" closedby="any"><div data-choix></div></dialog>
 <div class="avis" role="status" aria-live="polite" data-avis></div>
 </body>
 </html>`;
