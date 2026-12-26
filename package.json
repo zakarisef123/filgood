@@ -1,0 +1,13 @@
+{
+  "name": "fil-good",
+  "private": true,
+  "type": "module",
+  "description": "Boutique en ligne Fil Good",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serveur-local.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "sharp": "^0.35.0" }
+}
